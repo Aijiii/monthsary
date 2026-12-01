@@ -44,7 +44,7 @@ body{ background:radial-gradient(ellipse at 50% 40%, #fff 0%, var(--stage) 75%);
 <script>
 const N = 4;                       // number of leaves (each leaf = 2 pages). Change to add more pages.
 const book = document.getElementById("book"), leaves = [];
-for (let i = 0; i < N; i++) {
+for (let i = 0; i < N; i++) { 
   const l = document.createElement("div");
   l.className = "leaf"; l.style.zIndex = N - i;
   l.innerHTML = `${i===0?`<div class="face front cover"><svg class="map" viewBox="0 0 420 560" preserveAspectRatio="xMidYMid slice">
