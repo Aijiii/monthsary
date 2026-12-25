@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Written in the Stars, Sealed with a Kiss</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Mrs+Saint+Delafield&family=Caveat:wght@500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
+<script>document.documentElement.classList.add('has-intro')</script>
+<style>
+#intro{display:none}
+.has-intro #intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 42%,#5f171c 0,#470d12 62%,#2c070a 100%);transition:opacity .9s ease,visibility .9s}
+.has-intro #intro.go{opacity:0;visibility:hidden}
+#intro::before{content:"";position:absolute;inset:0;pointer-events:none;animation:inTw 3.6s ease-in-out infinite alternate;
+ background:
+  radial-gradient(circle at 12% 16%,#e3c27d 0 1.6px,transparent 2.4px),radial-gradient(circle at 86% 12%,#e3c27d 0 1.2px,transparent 2px),
+  radial-gradient(circle at 24% 82%,#e3c27d 0 1.4px,transparent 2.2px),radial-gradient(circle at 78% 78%,#e3c27d 0 1.8px,transparent 2.6px),
+  radial-gradient(circle at 8% 52%,#f3d9a0 0 1.1px,transparent 1.9px),radial-gradient(circle at 93% 48%,#f3d9a0 0 1.3px,transparent 2.1px),
+  radial-gradient(circle at 36% 9%,#f3d9a0 0 1.2px,transparent 2px),radial-gradient(circle at 66% 90%,#f3d9a0 0 1.2px,transparent 2px),
+  radial-gradient(circle at 18% 36%,#e3c27d 0 1px,transparent 1.8px),radial-gradient(circle at 82% 30%,#e3c27d 0 1px,transparent 1.8px),
+  radial-gradient(circle at 44% 94%,#e3c27d 0 1px,transparent 1.8px),radial-gradient(circle at 58% 6%,#e3c27d 0 1.4px,transparent 2.2px)}
+#intro::after{content:"";position:absolute;inset:clamp(10px,2.4vmin,22px);border:1px solid rgba(227,194,125,.5);box-shadow:inset 0 0 0 5px rgba(227,194,125,0),inset 0 0 0 6px rgba(227,194,125,.22);pointer-events:none}
+@keyframes inTw{from{opacity:.4}to{opacity:1}}
+.in-c{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 1.5rem;max-width:100%}
+.in-heart{width:clamp(54px,11vmin,84px);height:auto;overflow:visible;margin-bottom:clamp(.8rem,3vmin,1.6rem)}
+.in-heart path{fill:rgba(194,51,74,0);stroke:#e3c27d;stroke-width:2.4;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:inDraw 2.2s .2s ease forwards,inFill .9s 2.1s ease forwards}
+.ready .in-heart{animation:inBeat 1.6s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes inDraw{to{stroke-dashoffset:0}}
+@keyframes inFill{to{fill:rgba(194,51,74,.9)}}
+@keyframes inBeat{0%,100%{transform:scale(1)}14%{transform:scale(1.12)}28%{transform:scale(1)}42%{transform:scale(1.08)}56%{transform:scale(1)}}
+.in-t{font:400 clamp(30px,7vmin,52px)/1.1 'Great Vibes','Mrs Saint Delafield',cursive;color:#f6ecd4}
+.in-s{margin-top:.15em;font:500 clamp(10px,1.9vmin,13px)/1 'Outfit',system-ui,sans-serif;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:#d9b56a}
+.in-bar{margin-top:clamp(1.3rem,4.5vmin,2.4rem);width:min(52vw,220px);height:2px;background:rgba(227,194,125,.22);border-radius:2px;overflow:hidden;transition:opacity .5s}
+.in-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c99a45,#f3d9a0);transition:width .5s ease}
+.in-btn{margin-top:clamp(1rem,3.5vmin,1.7rem);font:500 clamp(11px,2vmin,14px)/1 'Outfit',system-ui,sans-serif;letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;color:#d9b56a;background:none;border:1px solid rgba(227,194,125,.0);border-radius:99px;padding:.95em 1.9em;cursor:default;transition:all .5s}
+.ready .in-bar{opacity:0}
+.ready .in-btn{color:#f6ecd4;border-color:rgba(227,194,125,.75);cursor:pointer;animation:inPulse 2.2s ease-in-out infinite}
+.ready .in-btn:hover,.in-btn:focus-visible{background:rgba(227,194,125,.16);outline:none}
+@keyframes inPulse{0%,100%{box-shadow:0 0 0 0 rgba(227,194,125,.0)}50%{box-shadow:0 0 1.1rem 0 rgba(227,194,125,.4)}}
+.has-intro .stage{animation-play-state:paused}
+.has-intro.opened .stage{animation-play-state:running}
+@media (prefers-reduced-motion:reduce){#intro::before,.ready .in-heart,.ready .in-btn{animation:none}.in-heart path{animation:none;stroke-dashoffset:0;fill:rgba(194,51,74,.9)}}
+</style>
+</head>
+<body>
+<div id="intro" role="dialog" aria-label="Loading"><div class="in-c">
+<svg class="in-heart" viewBox="0 0 64 58" aria-hidden="true"><path pathLength="1" d="M32 54C10 38 3 27 3 17 3 9 9 3 17 3c6 0 11 3 15 9 4-6 9-9 15-9 8 0 14 6 14 14 0 10-7 21-29 37z"/></svg>
+<div class="in-t">Written in the Stars,</div><div class="in-s">Sealed with a Kiss</div>
+<div class="in-bar"><i></i></div><button class="in-btn" type="button" disabled>loading&hellip;</button></div></div>
+<script>
+(function(){
+  var root=document.documentElement,intro=document.getElementById('intro'),btn=intro.querySelector('.in-btn'),bar=intro.querySelector('.in-bar i');
+  var t0=Date.now(),loaded=false,fontsOk=false,ready=false,p=8;
+  var tick=setInterval(function(){ if(ready) return; p+=(92-p)*.07; bar.style.width=p+'%'; },180);
+  function check(){
+    if(ready||!loaded||!fontsOk) return;
+    var wait=Math.max(0,1700-(Date.now()-t0));
+    setTimeout(function(){ ready=true; clearInterval(tick); bar.style.width='100%'; intro.classList.add('ready'); btn.disabled=false; btn.textContent='tap to open'; btn.focus({preventScroll:true}); },wait);
+  }
+  function openBook(){
+    if(!ready||intro.classList.contains('go')) return;
+    root.classList.add('opened'); intro.classList.add('go');
+    setTimeout(function(){ if(intro.parentNode) intro.parentNode.removeChild(intro); },1000);
+  }
+  intro.addEventListener('click',openBook);
+  window.addEventListener('load',function(){ loaded=true; check(); });
+  if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(function(){ fontsOk=true; check(); }); setTimeout(function(){ fontsOk=true; check(); },4000); } else { fontsOk=true; }
+  setTimeout(function(){ loaded=true; fontsOk=true; check(); },14000);
+})();
+</script>
+<div class="stage"><div class="book" id="book"></div></div>
+<div class="ui"><button id="prev" aria-label="Previous">‹</button><span id="count" style="display:none">Cover</span><button id="next" aria-label="Next">›</button></div>
+<script src="photos-1.js?v=6"></script><script src="photos-2.js?v=6"></script><script src="photos-3.js?v=6"></script><script src="photos-4.js?v=7"></script><script src="app.js?v=8"></script>
+</body>
+</html>
