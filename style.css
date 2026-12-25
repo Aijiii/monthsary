@@ -466,3 +466,9 @@ body::after{ background:radial-gradient(ellipse 62% 58% at 50% 48%, rgba(255,255
 .lol .cd b{ font:600 2.7em/1 'Lora',Georgia,serif; color:#6f1519; margin:.04em 0 0; }
 .lol .cd b.hrt{ font-size:2.2em; color:#c2334a; }
 .lol .cd em{ font:italic 500 .95em/1 'Lora',Georgia,serif; color:#6f1519; }
+
+/* ribbon sits fully under the book, not hanging off its edge */
+.book.closed::after{ left:calc(50% + 4em); }
+.book.ended::after{ left:calc(50% - 5.6em); }
+/* cover: single gold frame */
+.cover .foil::before{ display:none; }
