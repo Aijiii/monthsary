@@ -472,3 +472,16 @@ body::after{ background:radial-gradient(ellipse 62% 58% at 50% 48%, rgba(255,255
 .book.ended::after{ left:calc(50% - 5.6em); }
 /* cover: single gold frame */
 .cover .foil::before{ display:none; }
+
+/* photo stack on the last letter page: only a few edges show, not the whole pile */
+.stk{ position:absolute; left:5em; top:36.6em; width:13em; height:17.4em; cursor:pointer; z-index:4; -webkit-tap-highlight-color:transparent; outline:0; }
+.stk .sc{ position:absolute; inset:0; display:block; background:#fff; padding:.7em .7em 0; box-shadow:0 .25em .8em rgba(80,30,40,.3),0 0 0 1px rgba(120,60,70,.1); transition:transform .4s ease, opacity .4s ease; }
+.stk .sc img{ display:block; width:100%; aspect-ratio:4/5; object-fit:cover; }
+.stk .sc em{ display:block; text-align:center; font:500 1.45em/1.35 'Caveat',cursive; font-style:normal; color:#7a1c24; }
+.stk .s0{ transform:rotate(-2deg); }
+.stk .s1{ transform:rotate(5deg) translate(.5em,.1em); }
+.stk .s2{ transform:rotate(-7deg) translate(-.4em,.2em); }
+.stk .s3{ transform:rotate(9deg) translate(.6em,.4em); }
+.stk:hover .s0,.stk:focus-visible .s0{ transform:rotate(0deg) translateY(-.3em); }
+.stk .s0.toss{ transform:translate(-75%,-12%) rotate(-24deg); opacity:0; }
+.stk.still .sc{ transition:none; }
